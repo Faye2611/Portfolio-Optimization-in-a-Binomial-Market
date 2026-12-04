@@ -147,3 +147,5 @@ exploring-starts policy can approach the benchmark.
   the exact kernel and the simulator, so they agree exactly at grid boundaries).
 - Seeds: Task 3 uses `numpy.random.default_rng(seed + k)`; pilot uses `seed + 1000`; tests use `seed + 5000 + k`.
 - Software used: Python 3.12, numpy 2.x, matplotlib 3.x.
+
+Re-running a task overwrites its files in results/. Close any of those files (for example the CSVs in Excel) before re-running, especially on Windows.
