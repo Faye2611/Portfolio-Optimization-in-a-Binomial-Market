@@ -6,7 +6,6 @@ discounted CARA utility in a finite, time-homogeneous MDP built from a binomial 
 ## Repository layout
 .
 ├── README.md                    this file
-├── requirements.txt             numpy, matplotlib
 ├── common.py                    shared market, grid, portfolio menu, exact MDP kernel, simulator
 ├── task1_value_iteration.py     Task 1 -> Figure 1
 ├── task2_policy_iteration.py    Task 2 -> Figure 2, Table 1
