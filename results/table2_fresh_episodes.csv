@@ -1,0 +1,4 @@
+Policy,g(x0),Lower exit,Upper exit,Mean weeks,Exact upper,Exact weeks
+Exploring starts (greedy),$30 S1,0.178,0.822,65.5,0.818,65.6
+eps-greedy (eps=0.1),$20 S4,0.264,0.736,39.3,0.737,39.3
+eps-greedy (eps=0.3),$20 S2,0.306,0.694,21.9,0.688,22.0

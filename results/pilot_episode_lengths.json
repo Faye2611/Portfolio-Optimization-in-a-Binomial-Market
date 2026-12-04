@@ -1,0 +1,20 @@
+{
+ "cheapest (initial policy)": {
+  "mean": 42.913,
+  "median": 33.0,
+  "p99": 167.05999999999995,
+  "max": 269
+ },
+ "uniform random portfolio": {
+  "mean": 8.7375,
+  "median": 7.0,
+  "p99": 37.0,
+  "max": 61
+ },
+ "optimal (policy iteration)": {
+  "mean": 67.5365,
+  "median": 49.0,
+  "p99": 287.01,
+  "max": 479
+ }
+}

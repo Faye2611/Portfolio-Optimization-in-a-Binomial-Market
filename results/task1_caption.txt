@@ -1,0 +1,1 @@
+Value iteration from v_0 = 0: v_k(x_0) against sweep k (x_0 = 50). Stopped after 338 sweeps (eta = 1e-10); final value v(x_0) = 10.764130; greedy portfolio at x_0: $20 S2.

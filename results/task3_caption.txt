@@ -1,0 +1,4 @@
+Figure 3 caption helper (g_n(x0) at first/last checkpoint):
+ES: g_n(x0) = $20 S1 at n=10 -> $30 S1 at n=300000
+eps=0.1: g_n(x0) = $20 S3 + $20 S8 at n=10 -> $20 S4 at n=300000
+eps=0.3: g_n(x0) = $40 S5 at n=10 -> $20 S2 at n=300000

@@ -27,12 +27,12 @@ def policy_iteration(model, g0: np.ndarray | None = None, tie_tol: float = TIE_T
     assert model.feas[np.arange(M), g].all(), "initial policy must be feasible"
     policies, values = [], []
     for j in range(max_rounds):
-        v = evaluate_policy(model, det_pi(model, g), gamma)       
+        v = evaluate_policy(model, det_pi(model, g), gamma)       # policy evaluation
         policies.append(g.copy())
         values.append(v)
-        q = masked_q(model, v, gamma)                             
+        q = masked_q(model, v, gamma)                             # greedy improvement
         best = q.max(axis=1)
-        keep = q[np.arange(M), g] >= best - tie_tol               
+        keep = q[np.arange(M), g] >= best - tie_tol               # keep current action in a tie
         g_new = np.where(keep, g, np.argmax(q, axis=1))
         if np.array_equal(g_new, g):
             break
@@ -51,7 +51,6 @@ def main():
           f"(policies pi_0..pi_{J}; pi_{J} is stable).")
     print("v_{pi_j}(x0) by round:", [round(x, 8) for x in pi_res["x0_values"]])
 
-    # agreement with Task 1 
     max_diff = float(np.max(np.abs(v_pi - vi_res["v"])))
     diff_states = np.flatnonzero(g_pi != vi_res["greedy"])
     q_vi = vi_res["q"]
@@ -60,7 +59,6 @@ def main():
     print(f"States where PI and VI choose different portfolios: {len(diff_states)}"
           + (f" (max Q-gap between the two choices = {max(tie_gap):.2e}, i.e. ties)" if len(diff_states) else ""))
 
-    # Figure 2 
     fig, ax = plt.subplots(figsize=(5.0, 3.0))
     ax.plot(range(J + 1), pi_res["x0_values"], "o-", lw=1.8, color="tab:green")
     ax.axhline(v_pi[X0_IDX], ls="--", lw=0.8, color="gray")
@@ -72,8 +70,7 @@ def main():
     fig.tight_layout()
     save_fig(fig, "fig2_policy_iteration")
 
-    # Table 1: portfolios at selected rounds and wealth levels 
-    sel_rounds = sorted(set(np.unique(np.linspace(0, J, min(J + 1, 5)).round().astype(int)).tolist()))
+    sel_rounds = sorted(set(np.unique(np.linspace(0, J, min(J + 1, 5)).round().astype(int)).tolist()) | {0, min(1, J), J})  # always show initial, first improvement, final
     cols = [int(w - GRID[0]) for w in WEALTH_SHOWN]
     header = ["Round"] + [f"x={w}" for w in WEALTH_SHOWN]
     rows = [[f"j={j}"] + [model.names[pi_res["policies"][j][c]] for c in cols] for j in sel_rounds]

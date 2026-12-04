@@ -41,8 +41,8 @@ P_UP = np.linspace(0.55, 0.52, D)
 
 # Wealth grid: whole-dollar grid G = {30, ..., 69}, L = 30 < x0 = 50 < H = 70
 L, X0, H = 30, 50, 70
-GRID = np.arange(L, H, dtype=float)      # g_0 = L < ... < g_{m-1} = 99 < H
-M = len(GRID)                            # m = 80
+GRID = np.arange(L, H, dtype=float)      
+M = len(GRID)                            
 X0_IDX = int(X0 - L)
 LOW, HIGH = -1, -2                       # codes for the two absorbing terminal states
 

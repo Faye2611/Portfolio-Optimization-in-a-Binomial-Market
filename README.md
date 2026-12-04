@@ -50,7 +50,7 @@ All randomness is seeded, so the same command gives identical output on the same
 | Exact law   | all `2^10 = 1024` weekly outcomes enumerated once; gives `P(x,a,·)` and `E[reward]` used by Tasks 1–2 and by every "evaluate exactly" step in Task 3 |
 | Sampling    | Task 3 samples returns from the same law (`ReturnSampler`)                                                                                           |
 
-Portfolio labels: `$30 S4` = $30 in stock 4; `$20 S1 + $20 S10\` = $20 in each of stocks 1 and 10.  
+Portfolio labels: `$30 S4` = $30 in stock 4; `$20 S1 + $20 S10` = $20 in each of stocks 1 and 10.  
 The menu is sorted cheapest first, and **all ties (argmax) resolve to the lowest index**.
 
 **Risk–return trade-off at `x0`.** `$40 S10` has `E[a·Z] = 1.60`, `Var = 224.6`, versus `$20 S1` with  
